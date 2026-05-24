@@ -1,0 +1,39 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments and local configuration
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Build output and vendored runtime bundles
+build/
+dist/
+pdf2zh/build/
+
+# Generated PDFs, translated output, and temporary render files
+pdf2zh_files/
+*.zh.dual.pdf
+*.zh.mono.pdf
+*_tmp_*.pdf
+*_tmp_*.png
+
+# Local logs
+*.log
+*.out.log
+*.err.log
+
+# Archives and binary release artifacts
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+
+# OS/editor files
+.DS_Store
+Thumbs.db
