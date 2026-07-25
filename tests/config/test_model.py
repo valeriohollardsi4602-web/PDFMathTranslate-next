@@ -452,3 +452,31 @@ class TestCLIEnvSettingsModel:
             ValueError, match="report_interval must be greater than or equal to 0.05"
         ):
             settings.validate_settings()
+
+    def test_clone(self):
+        """Test clone returns an independent deep copy"""
+        settings = CLIEnvSettingsModel(
+            openai=True,
+            openai_detail={"openai_api_key": "test-key"},
+            basic={"input_files": {"test.pdf"}},
+            translation={"qps": 7},
+        )
+        cloned = settings.clone()
+
+        # The clone is a separate object holding the same values
+        assert cloned is not settings
+        assert cloned == settings
+        assert cloned.openai is True
+
+        # Nested models are copied too, not shared by reference
+        assert cloned.basic is not settings.basic
+        assert cloned.translation is not settings.translation
+        assert cloned.openai_detail is not settings.openai_detail
+
+        # Mutating the clone must not affect the original
+        cloned.translation.qps = 99
+        cloned.basic.input_files.add("other.pdf")
+        cloned.openai_detail.openai_api_key = "other-key"
+        assert settings.translation.qps == 7
+        assert settings.basic.input_files == {"test.pdf"}
+        assert settings.openai_detail.openai_api_key == "test-key"
